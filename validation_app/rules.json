@@ -1,0 +1,117 @@
+{
+  "validations": {
+    "effortExpenses": {
+      "column_candidates": [
+        "effortExpenses",
+        "Actual Efforts PD",
+        "Actual Efforts (PD)",
+        "Actual_Efforts_PD",
+        "ActualEffortsPD",
+        "Actual Efforts",
+        "Effort per Day",
+        "Daily Effort",
+        "Hours per Day"
+      ],
+      "min_value": 0.25,
+      "max_value": 30,
+      "default_fallback": 7.5,
+      "severity": "error",
+      "message_on_missing": "Missing -> ML/peer prediction",
+      "message_on_over_max": "Value > 30 -> capped and predicted",
+      "message_on_under_min": "Value < 0.25 -> floored and predicted",
+      "message_on_non_numeric": "Non-numeric -> replaced with prediction"
+    }
+  },
+  "mapping_candidates": {
+    "project": [
+      "Project", "Project Name", "Project_ID", "Project Code", "Project ID",
+      "Project Title", "Project Description"
+    ],
+    "project_no": [
+      "Project No.", "Project Number", "Project_No", "ProjectCode",
+      "Project Code", "PRJ_ID", "Project_ID"
+    ],
+    "pm": [
+      "Project Manager", "Proj Manager", "PM", "Project_Manager",
+      "Project Lead", "Program Manager"
+    ],
+    "manager": [
+      "Manager", "People Manager", "Line Manager", "People_Manager",
+      "Line_Manager", "Direct Manager"
+    ],
+    "task": [
+      "Task Name", "Task", "Activity", "Task_Name", "Activity_Name",
+      "Work Item", "Task Description"
+    ],
+    "first_name": [
+      "First Name", "First_Name", "FirstName", "Given Name",
+      "Given_Name", "Employee First Name"
+    ],
+    "last_name": [
+      "Last Name", "Last_Name", "LastName", "Surname",
+      "Family Name", "Employee Last Name"
+    ],
+    "function": [
+      "Function", "Role", "Job Title", "Position", "Function_Name",
+      "Employee Function", "Job_Role"
+    ],
+    "start_date": [
+      "Start Date", "Start_Date", "StartDate", "Task Start",
+      "Begin Date", "Task_Start_Date"
+    ],
+    "end_date": [
+      "End Date", "End_Date", "EndDate", "Task End",
+      "Finish Date", "Task_End_Date"
+    ],
+    "period": [
+      "Period", "Time Period", "Month", "Year_Month",
+      "Period_YYYY_MM", "Reporting Period"
+    ],
+    "cost_rate": [
+      "Cost Rate", "Cost_Rate", "Rate", "Hourly Rate",
+      "Daily Rate", "Cost_Per_Hour"
+    ],
+    "epr": [
+      "EPR", "EPR (Employee Project Rate)", "Employee Project Rate",
+      "Employee_Rate", "Project_Rate", "EPR_Rate"
+    ],
+    "effort_hours": [
+      "Effort (H)", "Effort_Hours", "Total Hours", "Hours",
+      "Effort Hours", "Total_Effort"
+    ]
+  },
+  "ml_config": {
+    "min_training_samples": 50,
+    "confidence_threshold": 0.7,
+    "fallback_methods": ["peer_based", "median", "fixed"],
+    "peer_grouping_columns": ["Project", "Project Manager", "Function"],
+    "feature_columns": [
+      "Project", "Project Manager", "Function", "Project Category",
+      "Start Date", "End Date", "Cost Rate", "EPR", "Effort (H)"
+    ],
+    "categorical_encoding": "label",
+    "time_features": true,
+    "outlier_detection": "iqr"
+  },
+  "output_columns": {
+    "predicted_effort": "Predicted effortExpenses",
+    "imputation_reason": "Imputation Reason",
+    "flag": "Flag",
+    "project_id": "Project ID",
+    "normalized_period": "Normalized Period",
+    "start_date_iso": "Start Date ISO",
+    "end_date_iso": "End Date ISO"
+  },
+  "flag_values": {
+    "ok": "OK",
+    "imputed": "IMPUTED",
+    "outlier": "OUTLIER"
+  },
+  "imputation_reasons": {
+    "missing": "missing",
+    "overlimit": "overlimit",
+    "underlimit": "underlimit",
+    "non_numeric": "non_numeric",
+    "missing_required_fields": "missing_required_fields"
+  }
+}

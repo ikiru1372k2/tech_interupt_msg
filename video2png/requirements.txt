@@ -1,0 +1,10 @@
+# No additional Python packages required
+# This script only uses built-in Python modules:
+# - os
+# - subprocess
+# - zipfile
+# - sys
+# - pathlib
+
+# However, FFmpeg must be installed on the system
+# Download from: https://ffmpeg.org/download.html

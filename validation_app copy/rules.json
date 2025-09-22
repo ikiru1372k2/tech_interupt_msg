@@ -1,0 +1,23 @@
+{
+  "validations": {
+    "Actual Efforts PD": {
+      "column_candidates": [
+        "Actual Efforts PD",
+        "Actual Efforts (PD)",
+        "Actual_Efforts_PD",
+        "ActualEffortsPD",
+        "Actual Efforts"
+      ],
+      "default_if_null": 22,
+      "max_value": 30,
+      "severity": "error",
+      "message_on_missing": "Missing -> suggest 22 (do NOT override source).",
+      "message_on_over_max": "Value > 30 is not allowed."
+    }
+  },
+  "mapping_candidates": {
+    "project": ["Project","Project Name","Project_ID","Project Code","Project ID"],
+    "pm":      ["Project Manager","Proj Manager","PM","Project_Manager"],
+    "manager": ["Manager","People Manager","Line Manager"]
+  }
+}
